@@ -1,43 +1,41 @@
-##: Thread Creation and Race Conditions
+# Thread Creation, Race Conditions and Synchronization
 
 ## Objective
-To understand race conditions caused by multiple threads
-accessing and modifying shared data without synchronization.
+To understand race conditions and how mutexes and semaphores protect shared data.
 
-## Question 1: Bank Account Race Condition
-Created two threads:
-- Thread A: Deposits 10 into the bank balance 100,000 times.
-- Thread B: Withdraws 10 from the bank balance 100,000 times.
+## Thread Creation and Race Conditions
+I created two threads to deposit and withdraw money from a shared bank account without synchronization.
 
-Both threads modify the same global variable without synchronization.
+**Compilation:** `gcc bank_race.c -o bank_race -pthread -O0`
 
-### Compilation
-gcc bank_race.c -o bank_race -pthread -O0
+**Execution:** `./bank_race`
 
-### Execution
-./bank_race
+## Shared Log Buffer Corruption
+I created three threads to write their IDs into a shared character array without synchronization.
 
-## Question 2: Shared Log Buffer Corruption
-Created three threads that write their thread IDs into
-a shared character array.
+**Compilation:** `gcc log_race.c -o log_race -pthread -O0`
 
-Each thread performs five iterations without synchronization.
+**Execution:** `./log_race`
 
-### Compilation
-gcc log_race.c -o log_race -pthread -O0
+## Mutex Synchronization
+I used a mutex to protect the shared bank balance and prevent race conditions.
 
-### Execution
-./log_race
+**Compilation:** `gcc bank_mutex.c -o bank_mutex -pthread`
+
+**Execution:** `./bank_mutex`
+
+## Semaphore Synchronization
+I used a semaphore to limit database access to three concurrent threads.
+
+**Compilation:** `gcc database_semaphore.c -o database_semaphore -pthread`
+
+**Execution:** `./database_semaphore`
 
 ## Discussion
-The experiments demonstrate how race conditions occur
-when multiple threads access shared memory concurrently.
+I learned how race conditions affect shared data and how mutexes and semaphores help manage access to shared resources.
 
-Using fork() creates separate processes with isolated
-address spaces, unlike pthreads, which share process memory.
-
-## Conclusion
-This lab demonstrates the importance of synchronization
-when multiple threads access shared resources.
-Without synchronization, concurrent operations can cause
-lost updates and unpredictable results.
+## Tools Used
+- Ubuntu Linux
+- GCC Compiler
+- C Programming
+- POSIX Threads (Pthreads)
